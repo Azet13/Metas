@@ -17,16 +17,16 @@ const{removeGoal} = useGoalStore();
   const handleRemove = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     if (isActiveInMenu === "tasks") {
-      removeTask(item.id);
+      removeTask(item as task);
     } else {
-      removeGoal(item.id);
+      removeGoal(item as goal);
     }
   };
 
   return (
     <Card >
       <Card.Body>
-        <Card.Title>{item.name} </Card.Title>
+        <Card.Title>{item.tittle} </Card.Title>
         <Card.Text className='fw-bold'>
           Descripción
         </Card.Text>

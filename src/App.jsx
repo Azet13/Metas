@@ -11,8 +11,8 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import AddingButtonMobile from './componentes/AddingButtonMobile/AddingButtonMobile'
 import Modal from 'react-bootstrap/Modal';
-import { useGoalStore } from './store/goalStore';
-import { useTaskStore } from './store/taskStore';
+import { useGoalStore, initializeGoals } from './store/goalStore';
+import { useTaskStore, initializeTasks } from './store/taskStore';
 import { useMenuStore } from './store/menuStore';
 
 function App() {
@@ -25,18 +25,12 @@ function App() {
   const  goals = useGoalStore((state) => state.goals);
   const  isActiveInMenu = useMenuStore((state) => state.menu.active);
 
+  console.log("Tareas en App.jsx:", tasks);
+  console.log("Metas en App.jsx:", goals);
   useEffect(() => {
-    useTaskStore.getState().setTasks([  
-      { id: 1, name: 'Tarea 1', description: 'Descripción de la tarea 1', dueDate: '2024-12-31' },
-      { id: 2, name: 'Tarea 2', description: 'Descripción de la tarea 2', dueDate: '2024-11-30' },
-    ]);
-
-    useGoalStore.getState().setGoals([
-      { id: 1, name: 'Meta 1', description: 'Descripción de la meta 1', dueDate: '2024-12-31' },
-      { id: 2, name: 'Meta 2', description: 'Descripción de la meta 2', dueDate: '2024-11-30' },
-    ]);   
-
-    useMenuStore.getState().setActive('tasks');
+    console.log("useEffect en App.jsx");
+    initializeTasks();
+    initializeGoals();
   }, []);
 
   return (
@@ -55,10 +49,10 @@ function App() {
               <div className='scrollrolling'>
                 {isActiveInMenu === 'tasks' ?
                    tasks.map((task) => (
-                    <Item key={task.id} item={task} />
+                    <Item key={task._id} item={task} />
                   )) :
                    goals.map((goal) => (
-                    <Item key={goal.id} item={goal} />
+                    <Item key={goal._id} item={goal} />
                   )) 
                 }
               </div>              
